@@ -30,7 +30,7 @@ A browser-based 3D endless driving game built with **Three.js** and **Vite**. Pi
 Needs Node.js 22.12 or newer.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/endless-drive-3d.git
+git clone https://github.com/pranavshukla0117-bot/endless-drive-3d
 cd endless-drive-3d
 npm install
 npm run dev

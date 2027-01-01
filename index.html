@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Endless Drive 3D</title>
+  <meta name="claude:search" content="A browser-based 3D endless driving game. Pick a bike, sedan, SUV or truck, choose Earth, Moon or Mars, set time and weather, then dodge traffic and obstacles. Works with keyboard or touch." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff7a1a'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app"></div>
+  <div id="flash"></div>
+  <div id="error" class="modal" hidden><div class="card"><h1>Can't start 3D</h1><p>This browser could not create a WebGL context. Enable hardware acceleration or try another browser.</p></div></div>
+
+  <aside id="menu">
+    <header>
+      <h1>ENDLESS DRIVE <em>3D</em></h1>
+      <button id="drawer-toggle" type="button">Hide ▾</button>
+    </header>
+    <div id="options"></div>
+    <footer>
+      <div id="summary"></div>
+      <div class="sound"><button type="button" class="mute"></button><input type="range" class="volume" min="0" max="100" aria-label="Volume" /></div>
+      <button id="start" type="button">START DRIVING</button>
+      <div class="best"></div>
+      <div class="help">A / D or ← → steer · W / ↑ boost · Esc pause</div>
+    </footer>
+  </aside>
+
+  <div id="hud" hidden>
+    <div class="panel tl">
+      <div class="speed"><b id="h-speed">0</b><small>km/h</small></div>
+      <div class="bar"><i id="h-gauge"></i></div>
+      <div class="row">Distance <b id="h-dist">0 m</b></div>
+      <div class="row">Score <b id="h-score">0</b></div>
+      <div class="bar health" title="Vehicle condition"><i id="h-health"></i></div>
+    </div>
+    <div id="h-info" class="panel"></div>
+    <button id="pause-btn" type="button" class="panel" aria-label="Pause">⏸</button>
+  </div>
+
+  <div id="touch" hidden>
+    <button id="touch-left" type="button" aria-label="Steer left">◀</button>
+    <button id="touch-right" type="button" aria-label="Steer right">▶</button>
+  </div>
+
+  <div id="pause" class="modal" hidden><div class="card">
+    <h1>Paused</h1>
+    <div class="sound"><button type="button" class="mute"></button><input type="range" class="volume" min="0" max="100" aria-label="Volume" /></div>
+    <button id="resume" type="button" class="primary">Resume</button>
+    <button type="button" data-act="restart">Restart</button>
+    <button type="button" data-act="menu">Main menu</button>
+    <div class="best"></div>
+  </div></div>
+
+  <div id="over" class="modal" hidden><div class="card">
+    <h1>Game Over</h1>
+    <div id="o-new"></div>
+    <div class="stats"><div><b id="o-dist"></b>Distance</div><div><b id="o-score"></b>Score</div><div><b id="o-pass"></b>Overtakes</div></div>
+    <button type="button" class="primary" data-act="restart">Restart</button>
+    <button type="button" data-act="menu">Main menu</button>
+    <div class="best"></div>
+  </div></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
